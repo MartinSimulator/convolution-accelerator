@@ -1,0 +1,15 @@
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Cocotb simulation outputs
+tb/sim_build/
+tb/results.xml
+
+# Waveforms
+*.vcd
+*.fst
+
+# macOS Metadata
+.DS_store
