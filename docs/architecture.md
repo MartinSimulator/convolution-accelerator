@@ -13,6 +13,8 @@ This document contains the considerations and decisions I made for this project.
     - [Control Logic](#control-logic)
     - [Image Size](#image-size)
   - [Kernel Configuration](#kernel-configuration)
+    - [Fixed vs. Configurable Kernel](#fixed-vs-configurable-kernel)
+    - [Coefficient Representation](#coefficient-representation)
   - [Multiplication](#multiplication)
   - [Adder Tree](#adder-tree)
   - [Output Formatting](#output-formatting)
@@ -81,6 +83,22 @@ The window generator module is the part of the accelerator that is responsible f
 - for the initial design, we'll stick with elaboration-time parameters to reduce complexity and potentially make them runtime-configurable in the future
 
 ## Kernel Configuration
+
+This section of the document outlines architecture decisions made regarding the kernel that will be sent as an input to the convolution multiplication operation
+
+### Fixed vs. Configurable Kernel
+
+- Fixed Kernel: hardcode the coefficients as constants in the RTL, potentially allowing synthesis to optimize arithmetic, but the changing the filter would require resynthesis
+- Configurable Kernel: coefficients are stored in registers and supplied externally, allowing different filters using the same hardware, but requiring storage and general-purpose multipliers
+- Decision: I choose a kernel that can be configured at runtime so the accerator is general purpose and I can more easily test different filters by simply changing register values
+
+### Coefficient Representation
+
+- Unsigned Integer: allows for simple arithmetic, but lacks negative coefficient representation
+- Signed Integer: supports filters like edge detection and sharpening, but can't represent fractional coefficients
+- Floating Point: allows for a large dynamic range and precision, but introduces lots of hardware complexity
+- Signed Fixed Point: supports negative and fractional coefficients with integer arithmetic, but with limited range and precision
+- Decision: I choose to use an 8-bit signed fixed point with 4 fractional bits, giving our coefficients a range of -8 to 7.9375. This gives us the ability to represent negative numbers, and since coefficients don't need to have a very large magnitude, we can introduce fractional bits for higher precision.
 
 ## Multiplication
 

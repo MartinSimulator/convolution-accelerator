@@ -4,6 +4,7 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ReadOnly, FallingEdge
 
+# Test the window generator with a normal image (no pixel_valid=0 in the middle of the image)
 @cocotb.test()
 async def feed_normal_image(dut):
 
@@ -61,3 +62,4 @@ async def feed_normal_image(dut):
     await ReadOnly()
     assert dut.window_valid.value == 0, f"Window valid signal should be 0 after all pixels are fed. Got: {dut.window_valid.value}"           
             
+# Add more tests later such as gaps, consecutive frames without reset, reset midway through a frame, etc.
