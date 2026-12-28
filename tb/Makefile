@@ -1,5 +1,5 @@
 SIM = icarus
-TOPLEVEL_LAB = verilog
+TOPLEVEL_LANG = verilog
 
 VERILOG_SOURCES = $(abspath ../src/win_gen.sv)
 COCOTB_TOPLEVEL = win_gen
