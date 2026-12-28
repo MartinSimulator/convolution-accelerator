@@ -11,6 +11,7 @@ This document contains the considerations and decisions I made for this project.
     - [Shift Register Line Buffers vs Circular Line Buffers](#shift-register-line-buffers-vs-circular-line-buffers)
     - [Border Handling](#border-handling)
     - [Control Logic](#control-logic)
+    - [Image Size](#image-size)
   - [Kernel Configuration](#kernel-configuration)
   - [Multiplication](#multiplication)
   - [Adder Tree](#adder-tree)
@@ -73,6 +74,11 @@ The window generator module is the part of the accelerator that is responsible f
 - Reset
   - we'll use an active-high synchronous reset to reset position counters and invalidate pending outputs
   - resetting the entire line buffer storage isn't necessary since new pixels will overwrite them
+
+### Image Size
+
+- our line buffer depth depends on the image width so we can either define the image dimensions as SystemVerilog parameters, or we can make the dimensions configurable at runtime
+- for the initial design, we'll stick with elaboration-time parameters to reduce complexity and potentially make them runtime-configurable in the future
 
 ## Kernel Configuration
 
