@@ -1,6 +1,7 @@
 # This testbench is for the window generator module
 
 import cocotb
+from random import Random
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ReadOnly, FallingEdge
 
@@ -15,9 +16,9 @@ async def feed_normal_image(dut):
     width = int(dut.W.value)
     height = int(dut.H.value)
 
-    # create an image with pixel values ranging from 0 to 255
-    # [[0, 1, ..., 255, 0, ...], [128, 129, ..., 255, 0, ...], ... ]]
-    image = [[(r*width+c)%256 for c in range(width)] for r in range(height)]
+    # create reproducible pixel values without the repeating row pattern
+    rng = Random(42)
+    image = [[rng.randrange(256) for c in range(width)] for r in range(height)]
 
     cocotb.start_soon(
         Clock(dut.clk, 10, unit="ns").start()
@@ -73,9 +74,9 @@ async def feed_normal_image_with_bubbles(dut):
     width = int(dut.W.value)
     height = int(dut.H.value)
 
-    # create an image with pixel values ranging from 0 to 255
-    # [[0, 1, ..., 255, 0, ...], [128, 129, ..., 255, 0, ...], ... ]]
-    image = [[(r*width+c)%256 for c in range(width)] for r in range(height)]
+    # create reproducible pixel values without the repeating row pattern
+    rng = Random(42)
+    image = [[rng.randrange(256) for c in range(width)] for r in range(height)]
 
     cocotb.start_soon(
         Clock(dut.clk, 10, unit="ns").start()
@@ -86,13 +87,21 @@ async def feed_normal_image_with_bubbles(dut):
     await FallingEdge(dut.clk)
     dut.rst.value = 0
 
-    bubbles = [10, 20, 30, 100]
+    # insert bubbles before startup, active windows, and a row boundary
+    bubbles = {
+        (0, 0),
+        (2, 2),
+        (2, min(3, width - 1)),
+        (max(2, height // 2), max(2, width // 2)),
+        (height - 1, 0),
+        (height - 1, width - 1),
+    }
 
     for r, row in enumerate(image):
         for c, pixel in enumerate(row):
 
-            # if the current pixel is in the bubbles list, set pixel_valid to 0 for one cycle
-            if (r * width + c) in bubbles:
+            # if the current pixel is in the bubbles set, set pixel_valid to 0 for one cycle
+            if (r, c) in bubbles:
                 await FallingEdge(dut.clk)
                 dut.pixel_valid.value = 0
                 dut.pixel_in.value = 255 
