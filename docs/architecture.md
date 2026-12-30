@@ -28,6 +28,9 @@ This document contains the considerations and decisions I made for this project.
   - [Convolution Engine Architecture](#convolution-engine-architecture)
   - [Output Formatting](#output-formatting)
   - [System Integration](#system-integration)
+  - [Testing](#testing)
+    - [Rising and Falling Edges](#rising-and-falling-edges)
+    - [Reference Models](#reference-models)
 
 ## Window Generator
 
@@ -183,3 +186,18 @@ This section addresses how we handle the multiplication portion of the operation
 ## Output Formatting
 
 ## System Integration
+
+## Testing
+
+I am pretty new to writing tests for RTL so this moreso covers general testing practices. All tests are written in Python using cocotb and can be found in the [tb](../tb/) folder.
+
+### Rising and Falling Edges
+
+- Falling Edges: drive input signals so they are stable before the next rising edge; use `await FallingEdge(dut.clk)` before changing input signals
+- Rising Edge: the DUT samples its inputs and updates its sequential registers through nonblockig assignments
+- Read-Only Phase: samples the DUT outputs after the RTL finished updating for that simulation timestep; use `await ReadOnly()` after `await RisingEdge(dut.clk)` to make sure all downstream HDL updates have completed
+
+### Reference Models
+
+- to test RTL, implement a reference model in Python that calculates the expected outputs independently of the RTL architecture
+- compare the DUT outputs agains the expected values using assertions
