@@ -31,6 +31,7 @@ This document contains the considerations and decisions I made for this project.
   - [Testing](#testing)
     - [Rising and Falling Edges](#rising-and-falling-edges)
     - [Reference Models](#reference-models)
+  - [LLMs](#llms)
 
 ## Window Generator
 
@@ -201,3 +202,7 @@ I am pretty new to writing tests for RTL so this moreso covers general testing p
 
 - to test RTL, implement a reference model in Python that calculates the expected outputs independently of the RTL architecture
 - compare the DUT outputs agains the expected values using assertions
+
+## LLMs
+
+As this was my first project in HDL, I utilized some AI tools to help me understand and debug my RTL and testbenches more efficiently. One issue I came across during this project was Copilot giving me terrible tab to complete suggestions when writing my testbench assertions. I spent a solid 15 minutes trying to figure out why my testbenches weren't being building correctly and it was because Copilot had written incorrect out variable names for the DUT (e.g., using `dut.kernel_valid.value` instead of `dut.kernel_load.value`). This is not particularly important to the project itself, but moreso me writing this so I remember to double check code produced by Copilot.
