@@ -29,6 +29,7 @@ This document contains the considerations and decisions I made for this project.
   - [Output Formatting](#output-formatting)
   - [System Integration](#system-integration)
   - [Testing](#testing)
+    - [CocoTB](#cocotb)
     - [Rising and Falling Edges](#rising-and-falling-edges)
     - [Reference Models](#reference-models)
   - [LLMs](#llms)
@@ -191,6 +192,13 @@ This section addresses how we handle the multiplication portion of the operation
 ## Testing
 
 I am pretty new to writing tests for RTL so this moreso covers general testing practices. All tests are written in Python using cocotb and can be found in the [tb](../tb/) folder.
+
+### CocoTB
+
+I decided to use cocotb, a Python based library for writing my testbenches. I chose cocotb for two main reasons.
+
+1. I've heard a lot about UVM and writing testbenches using SystemVerilog and I've heard it's pretty tedious and confusing. Given there's an entire career field in verification and UVM is universally not well liked, I figured I would get 80% of the functionality from cocotb with less headache
+2. It's easy to use Python and cocotb to run demos by configuring feeding an image into the simulation and then getting the ouptut
 
 ### Rising and Falling Edges
 

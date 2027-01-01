@@ -65,5 +65,3 @@ async def process_image(dut):
     assert len(result) == (width-2) * (height-2), "Output size does not match expected size"
 
     Path(os.environ["DEMO_OUTPUT"]).write_text(json.dumps(result))
-
-
