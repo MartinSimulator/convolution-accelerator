@@ -53,7 +53,7 @@ The window generator module is the part of the accelerator that is responsible f
   - this approach gives us a few advantages like only one location in each buffer needs to be updated per accepted pixel (only for circular line buffers), we can map more naturally to FPGA RAM or ASIC memory resources, and it scales better for wider images
   - the main disadvantages are that it requires address and wraparound logic, it has to account for memory read latency, and read before write behavior needs to be well defined
 - Decision
-  - For a 640 x 480 grayscale image, a full frame buffer requires 307,200 Bytes whereas two line buffers and six horizontal delay registers require only 1,286 Bytes.
+  - For a 640 x 480 grayscale image, a full frame buffer requires 307,200 (640x480) Bytes whereas two line buffers and six horizontal delay registers require only 1,286 (2x640 + 6) Bytes.
   - In light of the memory savings, I think the best decision is to use line buffers.
     However, there are a couple ways to implement it.
 
