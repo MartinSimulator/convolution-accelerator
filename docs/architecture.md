@@ -169,7 +169,7 @@ This section addresses how we handle the multiplication portion of the operation
 
 ### Intermediate Bit Widths
 
-- Since our product range is -32460 <= p <= 32385, our worst case final sum is -293760 <= s <= 291465
+- Since our product range is -32640 <= p <= 32385, our worst case final sum is -293760 <= s <= 291465
 - This means our final result needs 20 signed bits with four fractional bits
 - Theoretically, we could use different widths for each stage of the adder tree, but for the sake of simplicity/uniformity, we'll make the sums at each stage 20 bits wide
 

@@ -13,3 +13,11 @@ tb/results.xml
 
 # macOS Metadata
 .DS_store
+
+# Synthesis outputs
+synth/netlist.v
+synth/*.log
+synth/core.dot
+synth/core.svg
+synth/top.dot
+synth/top.svg

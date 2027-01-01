@@ -6,7 +6,7 @@ This repository contains a pipelined 3x3 fixed-point convolution accelerator imp
 
 ## Demo
 
-The kernels used for this demonstration include the identity, gaussian (blur), sharpen, sobel x (horizontal edge detector), sobel y (vertical edge detector)
+The kernels used for this demonstration include the identity, gaussian (blur), sharpen, sobel x (edge detector; horizontal intensity changes), sobel y (edge detector; vertical intensity changes)
 
 ```math
 \small
@@ -30,6 +30,8 @@ The kernels used for this demonstration include the identity, gaussian (blur), s
 0&0&0 \\
 1&2&1\end{bmatrix}}
 ```
+
+The demo performs the convolution in simulated RTL. Python handles image loading and output formatting.
 
 ### Original images
 
@@ -68,19 +70,46 @@ Both rows follow the kernel order above: **Identity · Gaussian · Sharpen · So
 
 ## Specifications
 
-| Parameter | Specification |
-|---|---|
-| Input format | 8-bit unsigned grayscale pixels |
-| Kernel size | 3×3 |
-| Kernel configuration | Runtime-configurable |
-| Coefficient representation | 8-bit signed fixed-point (4 fractional bits) |
-| Image dimensions | Parameterized at elaboration time |
-| Window generation | Two shift-register line buffers |
-| Multiplication | 9 parallel signed multipliers |
-| Summation | Balanced binary adder tree |
-| MAC pipeline depth | 3 stages |
-| Initiation interval | 1 clock cycle |
-| Peak throughput | 1 valid output per clock cycle |
-| Output format | 20-bit signed fixed-point (4 fractional bits) |
-| Border handling | Valid convolution (no padding) |
-| Output dimensions | (W−2) × (H−2) |
+| Parameter                  | Specification                                 |
+| -------------------------- | --------------------------------------------- |
+| Input format               | 8-bit unsigned grayscale pixels               |
+| Kernel size                | 3×3                                           |
+| Kernel configuration       | Runtime-configurable                          |
+| Coefficient representation | 8-bit signed fixed-point (4 fractional bits)  |
+| Image dimensions           | Parameterized at elaboration time             |
+| Window generation          | Two shift-register line buffers               |
+| Multiplication             | 9 parallel signed multipliers                 |
+| Summation                  | Balanced binary adder tree                    |
+| MAC pipeline depth         | 3 stages                                      |
+| Initiation interval        | 1 clock cycle                                 |
+| Peak throughput            | 1 valid output per clock cycle                |
+| Output format              | 20-bit signed fixed-point (4 fractional bits) |
+| Border handling            | Valid convolution (no padding)                |
+| Output dimensions          | (W−2) × (H−2)                                 |
+
+## Testing
+
+I organized my testbenches so each file tests a specific module. For example, integration_tb.py has the top `conv_accelerator.sv` module as its DUT.
+
+| Testbench           | Cases | Coverage                                                                          |
+| ------------------- | ----- | --------------------------------------------------------------------------------- |
+| `win_gen_tb.py`     | 2     | Window ordering, borders, input bubbles                                           |
+| `conv_core_tb.py`   | 6     | Identity, sharpening, asymmetric and fractional coefficients, arithmetic extremes |
+| `integration_tb.py` | 4     | Reset, identity, asymmetric kernel, latency, bubbles                              |
+
+## Synthesis Results
+
+The accelerator was synthesized using Yosys with generic logic mapping for an input image resolution of 640 x 480
+
+- Total Generic Cells: 14,669
+- Window Generator: 10,463 (71.3%)
+- Convolution Core: 4,206 (28.7%)
+- Reported Structural Problems: 0 (no latches!)
+
+The window generator accounts for ~71% of the total generic cell count which is most likely a result of the shift-register implementation I used for the line buffers. A future optimization would be to investigate alternative line buffer architectures like circular line buffer to reduce the cell count.
+
+![con accel synthesis](./docs/synthesized-top-module.png)
+
+## Architecture Documentation
+
+I learned a lot about writing and verifying HDL throughout this project. Detailed documentation regarding architectural decisions, design tradeoffs, fixed-point arithmetic, pipelining, and verification methodology can be found in [architecture.md](docs/architecture.md)

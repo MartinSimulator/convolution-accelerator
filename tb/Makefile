@@ -7,8 +7,6 @@ H ?= 5
 
 COCOTB_TOPLEVEL = $(DUT)
 
-SIM_BUILD = sim_build/$(DUT)_$(W)x$(H)
-
 ifeq ($(DUT),conv_accelerator)
 	VERILOG_SOURCES = $(abspath ../src/win_gen.sv \
                                  ../src/conv_core.sv \

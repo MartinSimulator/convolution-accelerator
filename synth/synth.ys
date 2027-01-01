@@ -1,0 +1,18 @@
+# Read SystemVerilog source files
+read_verilog -sv src/win_gen.sv
+read_verilog -sv src/conv_core.sv
+read_verilog -sv src/conv_accelerator.sv
+
+hierarchy -check -top conv_accelerator
+
+# Synthesize the accelerator module
+synth -top conv_accelerator
+
+# Check for structural problems
+check -assert
+
+# Report resource utilization
+stat
+
+# Export the netlist
+write_verilog -noattr synth/netlist.v
