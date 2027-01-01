@@ -8,18 +8,28 @@ This repository contains a pipelined 3x3 fixed-point convolution accelerator imp
 
 The kernels used for this demonstration include the identity, gaussian (blur), sharpen, sobel x (horizontal edge detector), sobel y (vertical edge detector)
 
-$$
+```math
 \small
-\underset{\text{Identity}}{\begin{bmatrix}0&0&0\\0&1&0\\0&0&0\end{bmatrix}}
+\underset{\text{Identity}}{\begin{bmatrix}0&0&0 \\
+0&1&0 \\
+0&0&0\end{bmatrix}}
 \quad
-\underset{\text{Gaussian}}{\frac{1}{16}\begin{bmatrix}1&2&1\\2&4&2\\1&2&1\end{bmatrix}}
+\underset{\text{Gaussian}}{\frac{1}{16}\begin{bmatrix}1&2&1 \\
+2&4&2 \\
+1&2&1\end{bmatrix}}
 \quad
-\underset{\text{Sharpen}}{\begin{bmatrix}0&-1&0\\-1&5&-1\\0&-1&0\end{bmatrix}}
+\underset{\text{Sharpen}}{\begin{bmatrix}0&-1&0 \\
+-1&5&-1 \\
+0&-1&0\end{bmatrix}}
 \quad
-\underset{\text{Sobel X}}{\begin{bmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{bmatrix}}
+\underset{\text{Sobel X}}{\begin{bmatrix}-1&0&1 \\
+-2&0&2 \\
+-1&0&1\end{bmatrix}}
 \quad
-\underset{\text{Sobel Y}}{\begin{bmatrix}-1&-2&-1\\0&0&0\\1&2&1\end{bmatrix}}
-$$
+\underset{\text{Sobel Y}}{\begin{bmatrix}-1&-2&-1 \\
+0&0&0 \\
+1&2&1\end{bmatrix}}
+```
 
 ### Original images
 
